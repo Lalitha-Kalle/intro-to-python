@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 – Lesson 1: Introduction to Python Programming</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── CODE VARSITY BRAND DNA ── */
+:root {
+  --cv-navy: #0F2A4A;
+  --cv-orange: #F26A1F;
+  --cv-yellow: #F5B800;
+  --cv-green: #2F8F3C;
+  --cv-purple: #7B4FCC;
+  --cv-cream: #FDF8EE;
+  --cv-light-gray: #E8ECEF;
+  --cv-gray: #44597A;
+  --cv-border: rgba(15,42,74,0.08);
+  
+  --jv-yellow: #F5B800;
+  --v-orange: #F26A1F;
+  --as-green: #2F8F3C;
+  --nt-purple: #7B4FCC;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--cv-cream);
+  color: var(--cv-navy);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HUD / HEADER ── */
+#hud {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--cv-navy);
+  border-bottom: 2px solid var(--cv-orange);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 8px rgba(15,42,74,0.12);
+}
+
+#hud .logo {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+#hud .logo img {
+  height: 36px; /* Optimized layout height for the top banner dashboard */
+  width: auto;
+  display: block;
+}
+
+.hud-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(253,248,238,0.1);
+  border: 1px solid rgba(253,248,238,0.2);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hud-stat .icon {
+  font-size: 1.1rem;
+}
+
+.hud-stat .label {
+  color: rgba(253,248,238,0.7);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hud-stat .val {
+  color: var(--cv-yellow);
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+#xp-bar-wrap {
+  flex: 1;
+  min-width: 150px;
+}
+
+#xp-label {
+  font-size: 0.7rem;
+  color: rgba(253,248,238,0.6);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+#xp-bar {
+  height: 6px;
+  background: rgba(253,248,238,0.15);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(253,248,238,0.2);
+}
+
+#xp-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cv-yellow), var(--cv-orange));
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ── LAYOUT ── */
+#app {
+  display: flex;
+  min-height: calc(100vh - 80px);
+  position: relative;
+  z-index: 1;
+}
+
+/* ── SIDEBAR ── */
+#sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: white;
+  border-right: 1px solid var(--cv-border);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.sidebar-progress {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--cv-border);
+}
+
+#sp-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--cv-orange);
+  margin-bottom: 8px;
+  display: block;
+}
+
+#sp-bar {
+  height: 6px;
+  background: var(--cv-light-gray);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+#sp-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cv-yellow), var(--cv-green));
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+#sp-count {
+  font-size: 0.8rem;
+  color: var(--cv-gray);
+  font-weight: 500;
+}
+
+.day-header {
+  font-family: 'Fraunces', serif;
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--cv-orange);
+  padding: 12px 8px 8px;
+  border-bottom: 1px solid var(--cv-border);
+  margin-bottom: 10px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.topic-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--cv-gray);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.topic-btn:hover {
+  background: rgba(242,106,31,0.08);
+  color: var(--cv-orange);
+  border-color: var(--cv-orange);
+}
+
+.topic-btn.active {
+  background: rgba(242,106,31,0.12);
+  border-color: var(--cv-orange);
+  color: var(--cv-navy);
+  font-weight: 600;
+}
+
+.topic-btn.completed {
+  color: var(--cv-green);
+}
+
+.topic-btn .t-icon {
+  font-size: 1.2rem;
+  min-width: 24px;
+}
+
+.topic-btn .t-check {
+  margin-left: auto;
+  font-size: 0.85rem;
+}
+
+/* ── CONTENT ── */
+#content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+  max-width: 920px;
+}
+
+.lesson-card {
+  background: white;
+  border: 1px solid var(--cv-border);
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 24px;
+  animation: fadeUp 0.4s ease;
+  position: relative;
+}
+
+.lesson-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--cv-yellow), var(--cv-orange));
+  border-radius: 14px 14px 0 0;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lesson-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--cv-navy);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.lesson-subtitle {
+  color: var(--cv-gray);
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--cv-border);
+  font-weight: 500;
+}
+
+h3.section-heading {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cv-navy);
+  margin: 22px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h3.section-heading::before {
+  content: '';
+  width: 3px;
+  height: 24px;
+  background: var(--cv-orange);
+  border-radius: 2px;
+}
+
+p.explainer {
+  color: var(--cv-navy);
+  line-height: 1.7;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+  font-weight: 400;
+}
+
+/* ── CODE BLOCKS ── */
+.code-block {
+  background: var(--cv-navy);
+  border: 1px solid rgba(242,106,31,0.2);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 16px 0;
+  position: relative;
+  overflow-x: auto;
+}
+
+.code-block pre {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--cv-cream);
+  margin: 0;
+}
+
+.code-label {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 0.7rem;
+  color: var(--cv-yellow);
+  font-family: 'Fira Code', monospace;
+  background: rgba(242,106,31,0.1);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.kw { color: #FF9E64; }
+.str { color: #9ECE6A; }
+.num { color: #89DDFF; }
+.fn { color: #BB9AF7; }
+.cmt { color: #7A8187; font-style: italic; }
+.var { color: #7AA2F7; }
+.op { color: #FF9E64; }
+.typ { color: #9ECE6A; }
+
+/* ── CONCEPT GRID ── */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.concept-box {
+  background: white;
+  border: 1px solid var(--cv-border);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.concept-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--cv-orange);
+}
+
+.concept-box:hover {
+  border-color: var(--cv-orange);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(242,106,31,0.1);
+}
+
+.concept-box .cb-icon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.concept-box .cb-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--cv-navy);
+  margin-bottom: 4px;
+  font-family: 'Fraunces', serif;
+}
+
+.concept-box .cb-desc {
+  font-size: 0.8rem;
+  color: var(--cv-gray);
+  line-height: 1.4;
+}
+
+.concept-box .cb-example {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  color: var(--cv-green);
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--cv-border);
+}
+
+/* ── INTERACTIVE DEMO ── */
+.interactive-demo {
+  background: var(--cv-cream);
+  border: 1px solid var(--cv-border);
+  border-radius: 10px;
+  padding: 18px;
+  margin: 16px 0;
+}
+
+.demo-label {
+  font-size: 0.8rem;
+  color: var(--cv-orange);
+  margin-bottom: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.demo-input {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.demo-input input,
+.demo-input select {
+  background: white;
+  border: 1px solid var(--cv-border);
+  border-radius: 6px;
+  color: var(--cv-navy);
+  padding: 10px 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  flex: 1;
+  min-width: 120px;
+  transition: all 0.2s ease;
+}
+
+.demo-input input:focus,
+.demo-input select:focus {
+  border-color: var(--cv-orange);
+  box-shadow: 0 0 0 3px rgba(242,106,31,0.1);
+}
+
+.demo-btn {
+  background: linear-gradient(135deg, var(--cv-orange), var(--cv-yellow));
+  border: none;
+  border-radius: 6px;
+  color: white;
+  padding: 10px 20px;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.demo-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(242,106,31,0.3);
+}
+
+.demo-btn:active {
+  transform: translateY(0);
+}
+
+.demo-output {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--cv-navy);
+  border-radius: 6px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9rem;
+  color: var(--cv-cream);
+  min-height: 40px;
+  border-left: 4px solid var(--cv-yellow);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+/* ── COMPARE TABLE ── */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.9rem;
+}
+
+.compare-table th {
+  background: var(--cv-navy);
+  color: var(--cv-cream);
+  font-weight: 700;
+  padding: 12px 14px;
+  border: 1px solid var(--cv-border);
+  text-align: left;
+  font-family: 'Fraunces', serif;
+}
+
+.compare-table td {
+  padding: 12px 14px;
+  border: 1px solid var(--cv-border);
+  color: var(--cv-navy);
+  vertical-align: top;
+}
+
+.compare-table tr:nth-child(even) td {
+  background: rgba(245,184,0,0.03);
+}
+
+/* ── BINARY VIZ ── */
+.binary-grid {
+  display: flex;
+  gap: 6px;
+  margin: 14px 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.bit-box {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--cv-border);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: white;
+  color: var(--cv-navy);
+}
+
+.bit-box:hover {
+  border-color: var(--cv-orange);
+  transform: scale(1.05);
+}
+
+.bit-box.on {
+  background: var(--cv-yellow);
+  border-color: var(--cv-orange);
+  color: var(--cv-navy);
+  box-shadow: 0 4px 12px rgba(245,184,0,0.3);
+}
+
+#bit-decimal {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--cv-orange);
+  margin-top: 10px;
+}
+
+/* ── DO/DONT ── */
+.voice-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.do,
+.dont {
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  border-left: 3px solid;
+}
+
+.do {
+  background: rgba(47,143,60,0.08);
+  color: var(--cv-navy);
+  border-left-color: var(--cv-green);
+}
+
+.dont {
+  background: rgba(242,106,31,0.08);
+  color: var(--cv-navy);
+  border-left-color: var(--cv-orange);
+}
+
+.do strong,
+.dont strong {
+  font-weight: 700;
+}
+
+/* ── VOCAB TABLE ── */
+.vocab-table {
+  width: 100%;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--cv-border);
+  margin: 16px 0;
+}
+
+.vocab-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--cv-border);
+  font-size: 0.9rem;
+  align-items: center;
+}
+
+.vocab-row:last-child {
+  border-bottom: none;
+}
+
+.vocab-row.header {
+  background: var(--cv-navy);
+  color: var(--cv-cream);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: 'Fraunces', serif;
+}
+
+.vocab-cell-cv {
+  font-weight: 700;
+  color: var(--cv-orange);
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+}
+
+.vocab-cell-std {
+  color: var(--cv-gray);
+  text-decoration: line-through;
+  font-size: 0.85rem;
+}
+
+.vocab-cell-why {
+  color: var(--cv-gray);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* ── TIER BLOCK (PROGRESS) ── */
+.tier-block {
+  background: white;
+  border-radius: 10px;
+  padding: 18px;
+  border: 1px solid var(--cv-border);
+  margin-top: 10px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.tier-block::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--cv-orange);
+  border-radius: 10px 0 0 10px;
+}
+
+.tier-block-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.tier-pill {
+  font-family: 'Fraunces', serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  color: white;
+  text-transform: uppercase;
+}
+
+.tier-pill.jv {
+  background: var(--jv-yellow);
+  color: var(--cv-navy);
+}
+
+.tier-pill.v {
+  background: var(--v-orange);
+}
+
+.tier-pill.as {
+  background: var(--as-green);
+}
+
+.tier-pill.nt {
+  background: var(--nt-purple);
+}
+
+.tier-block-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cv-navy);
+}
+
+.tier-block-meta {
+  color: var(--cv-gray);
+  font-size: 0.8rem;
+  margin-left: auto;
+}
+
+.tier-block-desc {
+  color: var(--cv-navy);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.tier-block-trains {
+  font-size: 0.8rem;
+  color: var(--cv-orange);
+  font-weight: 600;
+}
+
+.rule {
+  background: rgba(242,106,31,0.08);
+  border-left: 3px solid var(--cv-orange);
+  padding: 14px 16px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: var(--cv-navy);
+  margin-top: 16px;
+  line-height: 1.6;
+}
+
+.rule strong {
+  font-weight: 700;
+  color: var(--cv-orange);
+}
+
+.rule em {
+  font-style: italic;
+  color: var(--cv-navy);
+}
+
+/* ── COMPLETE BUTTON ── */
+.complete-section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--cv-border);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+button#complete-btn,
+button[id^="complete-btn-"] {
+  background: linear-gradient(135deg, var(--cv-orange), var(--cv-yellow));
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button#complete-btn:hover,
+button[id^="complete-btn-"]:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(242,106,31,0.3);
+}
+
+button#complete-btn:disabled,
+button[id^="complete-btn-"]:disabled {
+  background: var(--cv-green);
+  opacity: 0.9;
+  cursor: default;
+}
+
+/* ── MODALS ── */
+#levelup-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15,42,74,0.7);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.levelup-content {
+  background: var(--cv-cream);
+  border-radius: 14px;
+  padding: 40px;
+  text-align: center;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(15,42,74,0.3);
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#lu-level {
+  display: inline-block;
+  font-family: 'Fraunces', serif;
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--cv-orange);
+  line-height: 1;
+}
+
+#lu-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--cv-navy);
+  margin-top: 12px;
+}
+
+#lu-msg {
+  color: var(--cv-gray);
+  font-size: 1rem;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+#levelup-modal button {
+  margin-top: 20px;
+  background: var(--cv-orange);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 32px;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#levelup-modal button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(242,106,31,0.3);
+}
+
+/* ── XP TOAST ── */
+#xp-toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--cv-orange);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-family: 'Fraunces', serif;
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+#xp-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── CONFETTI ── */
+@keyframes confettiFall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  #app {
+    flex-direction: column;
+  }
+
+  #sidebar {
+    width: 100%;
+    min-width: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--cv-border);
+    padding: 16px;
+  }
+
+  #content {
+    padding: 20px;
+  }
+
+  .voice-row {
+    grid-template-columns: 1fr;
+  }
+
+  .concept-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+
+  .compare-table {
+    font-size: 0.8rem;
+  }
+
+  .compare-table td,
+  .compare-table th {
+    padding: 8px;
+  }
+
+  #hud {
+    padding: 12px 16px;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  #hud .logo img {
+    height: 28px; /* Slightly scaled down on smaller screens for proper alignment */
+  }
+
+  .hud-stat {
+    flex: 1;
+  }
+
+  .lesson-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  #content {
+    padding: 12px;
+  }
+
+  .lesson-card {
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .code-block {
+    padding: 12px;
+  }
+
+  .code-block pre {
+    font-size: 0.85rem;
+  }
+
+  .demo-input {
+    flex-direction: column;
+  }
+
+  .demo-input input,
+  .demo-input select {
+    width: 100%;
+  }
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cv-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(242,106,31,0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(242,106,31,0.5);
+}
+</style>
+</head>
+<body>
+
+<div id="hud">
+  <div class="logo"><img src="Logo-light-version.png" alt="Code Varsity"></div>
+  <div class="hud-stat">
+    <span class="label">Level</span>
+    <span class="val" id="lvl-val">1</span>
+  </div>
+  <div class="hud-stat">
+    <span class="label">XP</span>
+    <span class="val" id="xp-val">0</span>
+  </div>
+  <div class="hud-stat">
+    <span class="label">Progress</span>
+    <span class="val" id="done-val">0/7</span>
+  </div>
+  <div id="xp-bar-wrap">
+    <div id="xp-label"></div>
+    <div id="xp-bar"><div id="xp-fill"></div></div>
+  </div>
+</div>
+
+<div id="app">
+  <div id="sidebar">
+    <div class="sidebar-progress">
+      <label id="sp-label">Lesson Progress</label>
+      <div id="sp-bar"><div id="sp-fill"></div></div>
+      <div id="sp-count">0 of 7 completed</div>
+    </div>
+  </div>
+
+  <div id="content"></div>
+</div>
+
+<div id="levelup-modal">
+  <div class="levelup-content">
+    <div id="lu-level">1</div>
+    <div id="lu-title">Python Explorer!</div>
+    <div id="lu-msg"></div>
+    <button onclick="document.getElementById('levelup-modal').style.display='none'">Continue</button>
+  </div>
+</div>
+
+<div id="xp-toast"></div>
+
+<script>
+const LEVEL_THRESHOLDS = [0, 50, 120, 200];
+const LEVEL_TITLES = ['', 'Learner', 'Explorer', 'Master', 'Legend'];
+
+let xp = 0, level = 1, completedTopics = new Set(), quizState = {};
+
+const topics = [
+  {
+    idx: 0,
+    day: 'Day 1',
+    title: 'What is Python?',
+    xp: 30,
+    content: `
+      <div class="lesson-card">
+        <h2 class="lesson-title">What is Python? </h2>
+        <p class="lesson-subtitle">Let's explore why Python became the world's most popular programming language.</p>
+
+        <h3 class="section-heading">Why is it called Python?</h3>
+        <p class="explainer">Guido van Rossum created Python in 1989. When choosing the name, he was reading "Monty Python's Flying Circus" scripts. So yes — your favorite programming language is named after a comedy group, not the snake!</p>
+
+        <div class="interactive-demo">
+          <div class="demo-label">Fun Fact: Python vs Other Languages</div>
+          <div class="demo-input">
+            <select id="lang-select" onchange="showLangInfo()">
+              <option value="">Select a language</option>
+              <option value="Python">Python</option>
+              <option value="Java">Java</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="C++">C++</option>
+              <option value="Assembly">Assembly</option>
+            </select>
+          </div>
+          <div id="lang-output" class="demo-output">> Select a language above</div>
+        </div>
+
+        <h3 class="section-heading">Python is Everywhere</h3>
+        <div class="concept-grid">
+          <div class="concept-box">
+            <div class="cb-icon">🤖</div>
+            <div class="cb-name">AI & ML</div>
+            <div class="cb-desc">Machine Learning, Deep Learning</div>
+          </div>
+          <div class="concept-box">
+            <div class="cb-icon">📊</div>
+            <div class="cb-name">Data Science</div>
+            <div class="cb-desc">Analysis & Visualization</div>
+          </div>
+          <div class="concept-box">
+            <div class="cb-icon">🌐</div>
+            <div class="cb-name">Web Dev</div>
+            <div class="cb-desc">Django, Flask, FastAPI</div>
+          </div>
+          <div class="concept-box">
+            <div class="cb-icon">⚙️</div>
+            <div class="cb-name">Automation</div>
+            <div class="cb-desc">Scripts & Tools</div>
+          </div>
+        </div>
+
+        <h3 class="section-heading">Python in the Real World</h3>
+        <p class="explainer"><strong>Netflix</strong> uses Python for data analysis. <strong>Spotify</strong> uses it for music recommendation. <strong>NASA</strong> uses Python for scientific computing. <strong>Google</strong> has Python code in its search engine.</p>
+
+        <div class="voice-row">
+          <div class="do">
+            <strong>✓ Do:</strong><br>Think of Python as an assistant that understands English-like commands.
+          </div>
+          <div class="dont">
+            <strong>✗ Don't:</strong><br>Assume Python is only for beginners (it powers NASA & Netflix!).
+          </div>
+        </div>
+
+        <div class="complete-section">
+          <button id="complete-btn-0" onclick="completeTopic(0)">Complete This Lesson</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    idx: 1,
+    day: 'Day 1',
+    title: 'Your First Line: print()',
+    icon: '📢',
+    xp: 40,
+    content: `
+      <div class="lesson-card">
+        <h2 class="lesson-title">Your First Line: print() 📢</h2>
+        <p class="lesson-subtitle">Write your first Python command and watch it come alive.</p>
+
+        <h3 class="section-heading">The print() Function</h3>
+        <p class="explainer">The print() function tells Python to display text on the screen. It's like raising your hand and saying "Hey, Python! Tell everyone this message!"</p>
+
+        <div class="code-block">
+          <span class="code-label">Python</span>
+          <pre><span class="fn">print</span>(<span class="str">"Hello, World!"</span>)</pre>
+        </div>
+
+        <h3 class="section-heading">Try It Yourself</h3>
+        <div class="interactive-demo">
+          <div class="demo-label">Interactive Demo: print() in Action</div>
+          <div class="demo-input">
+            <input type="text" id="print-input" placeholder="Type a message..." value="Hello, World!">
+            <button class="demo-btn" onclick="runPrint()">Run</button>
+          </div>
+          <div id="print-output" class="demo-output">>>> print("Hello, World!")\nHello, World!</div>
+        </div>
+
+        <h3 class="section-heading">Vocabulary</h3>
+        <div class="vocab-table">
+          <div class="vocab-row header">
+            <div>Code Varsity Term</div>
+            <div>Generic Jargon</div>
+            <div>What It Means</div>
+          </div>
+          <div class="vocab-row">
+            <div class="vocab-cell-cv">print()</div>
+            <div class="vocab-cell-std">output function</div>
+            <div class="vocab-cell-why">Command that displays text on the screen</div>
+          </div>
+          <div class="vocab-row">
+            <div class="vocab-cell-cv">String</div>
+            <div class="vocab-cell-std">character sequence</div>
+            <div class="vocab-cell-why">Text wrapped in quotes: "Hello"</div>
+          </div>
+          <div class="vocab-row">
+            <div class="vocab-cell-cv">Argument</div>
+            <div class="vocab-cell-std">parameter</div>
+            <div class="vocab-cell-why">Information you give to a function: print("Hi")</div>
+          </div>
+        </div>
+
+        <div class="complete-section">
+          <button id="complete-btn-1" onclick="completeTopic(1)">Complete This Lesson</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    idx: 2,
+    day: 'Day 2',
+    title: 'Variables & Data Types',
+    icon: '📦',
+    xp: 50,
+    content: `
+      <div class="lesson-card">
+        <h2 class="lesson-title">Variables & Data Types 📦</h2>
+        <p class="lesson-subtitle">Learn how to store and organize information in Python.</p>
+
+        <h3 class="section-heading">What is a Variable?</h3>
+        <p class="explainer">A variable is like a container that holds a piece of information. Instead of writing "Hello, Alice" every time, you can store "Alice" in a variable called name, then use it anywhere.</p>
+
+        <div class="code-block">
+          <span class="code-label">Python</span>
+          <pre><span class="var">name</span> = <span class="str">"Alice"</span>
+<span class="var">age</span> = <span class="num">15</span>
+<span class="var">gpa</span> = <span class="num">3.95</span>
+
+<span class="fn">print</span>(<span class="var">name</span>)  <span class="cmt"># Output: Alice</span>
+<span class="fn">print</span>(<span class="var">age</span>)   <span class="cmt"># Output: 15</span></pre>
+        </div>
+
+        <h3 class="section-heading">Data Types</h3>
+        <div class="concept-grid">
+          <div class="concept-box">
+            <div class="cb-icon">🔤</div>
+            <div class="cb-name">String</div>
+            <div class="cb-desc">Text</div>
+            <div class="cb-example">"Alice"</div>
+          </div>
+          <div class="concept-box">
+            <div class="cb-icon">🔢</div>
+            <div class="cb-name">Integer</div>
+            <div class="cb-desc">Whole numbers</div>
+            <div class="cb-example">42</div>
+          </div>
+          <div class="concept-box">
+            <div class="cb-icon">📈</div>
+            <div class="cb-name">Float</div>
+            <div class="cb-desc">Decimals</div>
+            <div class="cb-example">3.14</div>
+          </div>
+          <div class="concept-box">
+            <div class="cb-icon">✅</div>
+            <div class="cb-name">Boolean</div>
+            <div class="cb-desc">True/False</div>
+            <div class="cb-example">True</div>
+          </div>
+        </div>
+
+        <h3 class="section-heading">Multi-Line Demo</h3>
+        <div class="interactive-demo">
+          <div class="demo-label">Interactive Demo: Your Profile</div>
+          <div class="demo-input">
+            <input type="text" id="ml-name" placeholder="Your name" value="Student">
+            <input type="text" id="ml-city" placeholder="Your city" value="India">
+            <input type="text" id="ml-hobby" placeholder="Your hobby" value="Coding">
+            <button class="demo-btn" onclick="runMultiLine()">Run</button>
+          </div>
+          <div id="ml-output" class="demo-output">>>> # Fill in the fields and click Run</div>
+        </div>
+
+        <div class="complete-section">
+          <button id="complete-btn-2" onclick="completeTopic(2)">Complete This Lesson</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    idx: 3,
+    day: 'Day 2',
+    title: 'Binary Numbers & Bits',
+    icon: '🔢',
+    xp: 45,
+    content: `
+      <div class="lesson-card">
+        <h2 class="lesson-title">Binary Numbers & Bits 🔢</h2>
+        <p class="lesson-subtitle">Peek under the hood: how computers really count.</p>
+
+        <h3 class="section-heading">The Binary System</h3>
+        <p class="explainer">Computers don't think in 0-9 like we do. They only understand two states: ON (1) or OFF (0). This is called binary.</p>
+
+        <div class="interactive-demo">
+          <div class="demo-label">Click Each Bit (0 or 1)</div>
+          <div class="binary-grid" id="binary-grid"></div>
+          <div style="text-align:center; margin-top:12px;">
+            <span style="font-weight:700; color:var(--cv-navy);">Decimal Value: </span>
+            <span id="bit-decimal" style="font-family:'Fraunces',serif; font-size:1.6rem; color:var(--cv-orange); font-weight:700;">0</span>
+          </div>
+        </div>
+
+        <h3 class="section-heading">Character Encoding</h3>
+        <p class="explainer">Every character you type (A, B, @, #) is stored as a binary number. The ASCII code is the standard.</p>
+
+        <div class="interactive-demo">
+          <div class="demo-label">Convert Character to Binary</div>
+          <div class="demo-input">
+            <input type="text" id="binary-input" maxlength="1" placeholder="Enter a character (e.g., A)" onkeyup="showBinary()">
+          </div>
+          <div id="binary-output" class="demo-output">> Type a character above</div>
+        </div>
+
+        <div class="complete-section">
+          <button id="complete-btn-3" onclick="completeTopic(3)">Complete This Lesson</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    idx: 4,
+    day: 'Day 3',
+    title: 'Algorithms & Logic',
+    icon: '🧩',
+    xp: 55,
+    content: `
+      <div class="lesson-card">
+        <h2 class="lesson-title">Algorithms & Logic 🧩</h2>
+        <p class="lesson-subtitle">Learn step-by-step problem-solving — the heart of computer science.</p>
+
+        <h3 class="section-heading">What is an Algorithm?</h3>
+        <p class="explainer">An algorithm is a set of step-by-step instructions to solve a problem or complete a task. Think of it as a recipe for your computer.</p>
+
+        <h3 class="section-heading">Real-World Algorithms</h3>
+        <div class="interactive-demo">
+          <div class="demo-label">Select a Real-World Task</div>
+          <div class="demo-input">
+            <select id="algo-select" onchange="showAlgorithm()">
+              <option value="">Choose an algorithm</option>
+              <option value="login">Login to an App</option>
+              <option value="atm">ATM Withdrawal</option>
+              <option value="game">Start a Video Game</option>
+              <option value="search">Google Search</option>
+            </select>
+          </div>
+          <div id="algo-output" class="demo-output">> Select a task above</div>
+        </div>
+
+        <h3 class="section-heading">Building Blocks of Algorithms</h3>
+        <div class="concept-grid">
+          <div class="concept-box">
+            <div class="cb-icon">📥</div>
+            <div class="cb-name">Input</div>
+            <div class="cb-desc">Take data</div>
+          </div>
+          <div class="concept-box">
+            <div class="cb-icon">⚡</div>
+            <div class="cb-name">Process</div>
+            <div class="cb-desc">Do work</div>
+          </div>
+          <div class="concept-box">
+            <div class="cb-icon">📤</div>
+            <div class="cb-name">Output</div>
+            <div class="cb-desc">Give result</div>
+          </div>
+        </div>
+
+        <div class="complete-section">
+          <button id="complete-btn-4" onclick="completeTopic(4)">Complete This Lesson</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    idx: 5,
+    day: 'Day 3',
+    title: 'Comparison: Python vs Other Languages',
+    icon: '⚖️',
+    xp: 35,
+    content: `
+      <div class="lesson-card">
+        <h2 class="lesson-title">Comparison: Python vs Other Languages ⚖️</h2>
+        <p class="lesson-subtitle">See how Python stacks up against Java, C++, and more.</p>
+
+        <h3 class="section-heading">Head-to-Head Comparison</h3>
+        <div class="interactive-demo">
+          <div class="demo-label">Compare Code Side-by-Side</div>
+          <div class="demo-input">
+            <select id="lang-compare" onchange="showComparison()">
+              <option value="">Choose a task</option>
+              <option value="print">Print Hello World</option>
+              <option value="sum">Add Two Numbers</option>
+              <option value="loop">Loop from 1 to 5</option>
+            </select>
+          </div>
+          <div id="compare-output" class="demo-output">> Select a comparison above</div>
+        </div>
+
+        <h3 class="section-heading">Why Choose Python?</h3>
+        <div class="voice-row">
+          <div class="do">
+            <strong>✓ Pros:</strong><br>
+            • Easy syntax<br>
+            • Fast to code<br>
+            • Huge community<br>
+            • Libraries for everything
+          </div>
+          <div class="dont">
+            <strong>⚠ Trade-offs:</strong><br>
+            • Slower than C++<br>
+            • Not for mobile apps<br>
+            • Less used in games<br>
+            • Memory usage higher
+          </div>
+        </div>
+
+        <div class="complete-section">
+          <button id="complete-btn-5" onclick="completeTopic(5)">Complete This Lesson</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    idx: 6,
+    day: 'Day 4',
+    title: 'Python REPL & Interpreter',
+    icon: '💻',
+    xp: 40,
+    content: `
+      <div class="lesson-card">
+        <h2 class="lesson-title">Python REPL & Interpreter 💻</h2>
+        <p class="lesson-subtitle">Meet the interactive Python shell — your sandbox for learning.</p>
+
+        <h3 class="section-heading">What's a REPL?</h3>
+        <p class="explainer">REPL stands for Read → Evaluate → Print → Loop. It's an interactive environment where you type Python code and see results instantly. Perfect for experiments!</p>
+
+        <h3 class="section-heading">Try the Python Interpreter</h3>
+        <div class="interactive-demo">
+          <div class="demo-label">Python REPL</div>
+          <div class="demo-input">
+            <input type="text" id="interp-input" placeholder='Try: print("Hi") or x = 5; print(x)'>
+            <button class="demo-btn" onclick="runInterpreter()">Execute</button>
+          </div>
+          <div id="interp-output" class="demo-output">>>> Type Python code above</div>
+        </div>
+
+        <h3 class="section-heading">REPL vs Script Mode</h3>
+        <table class="compare-table">
+          <tr>
+            <th>Feature</th>
+            <th>REPL</th>
+            <th>Script Mode</th>
+          </tr>
+          <tr>
+            <td><strong>Speed</strong></td>
+            <td>Instant feedback</td>
+            <td>Run entire file</td>
+          </tr>
+          <tr>
+            <td><strong>Use Case</strong></td>
+            <td>Learning & testing</td>
+            <td>Real programs</td>
+          </tr>
+          <tr>
+            <td><strong>Syntax</strong></td>
+            <td>Can skip print()</td>
+            <td>Explicit output only</td>
+          </tr>
+          <tr>
+            <td><strong>File</strong></td>
+            <td>Temporary</td>
+            <td>Saved as .py</td>
+          </tr>
+        </table>
+
+        <div class="complete-section">
+          <button id="complete-btn-6" onclick="completeTopic(6)">Complete This Lesson</button>
+        </div>
+      </div>
+    `
+  }
+];
+
+function showTopic(idx) {
+  const topic = topics[idx];
+  document.getElementById('content').innerHTML = topic.content;
+  updateSidebarButtons(idx);
+  if (!quizState[idx]) quizState[idx] = { current: 0, correct: 0 };
+}
+
+function updateSidebarButtons(active) {
+  document.getElementById('sidebar').innerHTML = `
+    <div class="sidebar-progress">
+      <label id="sp-label">Lesson Progress</label>
+      <div id="sp-bar"><div id="sp-fill"></div></div>
+      <div id="sp-count">0 of ${topics.length} completed</div>
+    </div>
+    ${topics.map((t, i) => `
+      <div class="day-header" ${i > 0 && topics[i-1].day !== t.day ? '' : ''}>${i === 0 || topics[i-1].day !== t.day ? t.day : ''}</div>
+      <button 
+        id="btn-${i}" 
+        class="topic-btn ${active === i ? 'active' : ''} ${completedTopics.has(i) ? 'completed' : ''}"
+        onclick="showTopic(${i})"
+      >
+        <span>${t.title}</span>
+        <span class="t-check" id="chk-${i}">${completedTopics.has(i) ? '✅' : ''}</span>
+      </button>
+    `).join('')}
+  `;
+  document.getElementById('sp-fill').style.width = (completedTopics.size / topics.length * 100) + '%';
+  document.getElementById('sp-count').textContent = `${completedTopics.size} of ${topics.length} completed`;
+}
+
+function completeTopic(idx) {
+  if (completedTopics.has(idx)) return;
+  completedTopics.add(idx);
+  const prevLevel = getLevelForXP(xp);
+  xp += topics[idx].xp;
+  updateHUD(prevLevel);
+  showXPToast('+' + topics[idx].xp + ' XP! 🎉');
+  const btn = document.getElementById('complete-btn-' + idx);
+  if (btn) { btn.disabled = true; btn.textContent = '✅ Completed!'; }
+  const topicBtn = document.getElementById('btn-' + idx);
+  if (topicBtn) { topicBtn.classList.add('completed'); document.getElementById('chk-' + idx).textContent = '✅'; }
+  document.getElementById('sp-fill').style.width = (completedTopics.size / topics.length * 100) + '%';
+  document.getElementById('sp-count').textContent = `${completedTopics.size} of ${topics.length} completed`;
+}
+
+function getLevelForXP(x) {
+  let lvl = 1;
+  for (let i = 1; i < LEVEL_THRESHOLDS.length; i++) { if (x >= LEVEL_THRESHOLDS[i]) lvl = i+1; }
+  return Math.min(lvl, 4);
+}
+
+function updateHUD(prevLevel) {
+  document.getElementById('xp-val').textContent = xp;
+  const newLevel = getLevelForXP(xp);
+  level = newLevel;
+  document.getElementById('lvl-val').textContent = level;
+  document.getElementById('done-val').textContent = completedTopics.size + '/' + topics.length;
+  const curThresh = LEVEL_THRESHOLDS[level-1] || 0;
+  const nextThresh = LEVEL_THRESHOLDS[level] || (LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length-1] + 40);
+  const pct = ((xp - curThresh) / (nextThresh - curThresh)) * 100;
+  document.getElementById('xp-fill').style.width = Math.min(pct, 100) + '%';
+  document.getElementById('xp-label').textContent = level < 4 ? `XP to Level ${level+1}: ${xp-curThresh}/${nextThresh-curThresh}` : 'MAX LEVEL! 🏆';
+  if (prevLevel && newLevel > prevLevel) showLevelUp(newLevel);
+}
+
+function showLevelUp(newLevel) {
+  const modal = document.getElementById('levelup-modal');
+  document.getElementById('lu-level').textContent = newLevel;
+  document.getElementById('lu-title').textContent = LEVEL_TITLES[newLevel] || 'Python Explorer!';
+  const msgs = ['','','You finished the basics! Keep going! 🔓','More than halfway through Lesson 1! 🚀','You have mastered Introduction to Python! 🏆'];
+  document.getElementById('lu-msg').textContent = msgs[newLevel] || 'Keep going!';
+  modal.style.display = 'flex';
+  for (let i = 0; i < 30; i++) spawnConfetti();
+}
+
+function spawnConfetti() {
+  const c = document.createElement('div');
+  const colors = ['#F26A1F','#F5B800','#2F8F3C','#7B4FCC','#0F2A4A'];
+  c.style.cssText = `position:fixed;width:10px;height:10px;border-radius:2px;background:${colors[Math.floor(Math.random()*colors.length)]};left:${Math.random()*100}vw;top:-10px;z-index:9999;pointer-events:none;animation:confettiFall ${1.5+Math.random()*2}s linear forwards;transform:rotate(${Math.random()*360}deg)`;
+  document.body.appendChild(c);
+  setTimeout(() => c.remove(), 4000);
+}
+
+function showXPToast(msg) {
+  const t = document.getElementById('xp-toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Binary Grid Setup
+function setupBinaryGrid() {
+  const grid = document.getElementById('binary-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  for (let i = 0; i < 8; i++) {
+    const box = document.createElement('div');
+    box.className = 'bit-box';
+    box.dataset.pos = i;
+    box.textContent = '0';
+    box.onclick = () => toggleBit(i);
+    grid.appendChild(box);
+  }
+}
+
+let bits = [0,0,0,0,0,0,0,0];
+function toggleBit(pos) {
+  bits[7-pos] = bits[7-pos] === 0 ? 1 : 0;
+  const boxes = document.querySelectorAll('.bit-box');
+  boxes.forEach((b, i) => {
+    const p = parseInt(b.dataset.pos);
+    b.textContent = bits[7-p];
+    b.classList.toggle('on', bits[7-p] === 1);
+  });
+  const dec = bits.reduce((acc, b, i) => acc + b * Math.pow(2, 7-i), 0);
+  document.getElementById('bit-decimal').textContent = dec;
+}
+
+function showBinary() {
+  const c = document.getElementById('binary-input').value;
+  if (!c) return;
+  const code = c.charCodeAt(0);
+  const bin = code.toString(2).padStart(8, '0');
+  document.getElementById('binary-output').textContent =
+    `Character: '${c}'\nASCII decimal: ${code}\nBinary (8-bit): ${bin}\nHex: 0x${code.toString(16).toUpperCase()}`;
+}
+
+function runPrint() {
+  const val = document.getElementById('print-input').value || 'Hello!';
+  document.getElementById('print-output').textContent = '>>> print("' + val + '")\n' + val;
+}
+
+function runMultiLine() {
+  const name = document.getElementById('ml-name').value || 'Student';
+  const city = document.getElementById('ml-city').value || 'India';
+  const hobby = document.getElementById('ml-hobby').value || 'Coding';
+  document.getElementById('ml-output').textContent =
+    `>>> print("My name is ${name}")\nMy name is ${name}\n>>> print("I live in ${city}")\nI live in ${city}\n>>> print("I love ${hobby}!")\nI love ${hobby}!`;
+}
+
+const langInfo = {
+  Python: ' Python: AI, Data Science, Web Dev, Automation\nSyntax: print("Hello, World!")',
+  Java: ' Java: Android apps, Enterprise systems\nSyntax: System.out.println("Hello, World!");',
+  JavaScript: '🌐 JavaScript: Web browsers, Frontend & Backend\nSyntax: console.log("Hello, World!");',
+  'C++': ' C++: Games, OS, Embedded systems, High performance\nSyntax: cout << "Hello, World!";',
+  Assembly: ' Assembly: Direct hardware control, firmware, BIOS\nSyntax: MOV AH, 09h (very complex!)'
+};
+
+function showLangInfo() {
+  const v = document.getElementById('lang-select').value;
+  document.getElementById('lang-output').textContent = v ? langInfo[v] : '> Select a language above';
+}
+
+const comparisonData = {
+  print: {Python:'print("Hello, World!")',Java:'System.out.println("Hello, World!");',CPP:'#include<iostream>\ncout << "Hello, World!";'},
+  sum: {Python:'a = 5\nb = 3\nprint(a + b)',Java:'int a=5, b=3;\nSystem.out.println(a+b);',CPP:'int a=5,b=3;\ncout << a+b;'},
+  loop: {Python:'for i in range(1, 6):\n    print(i)',Java:'for(int i=1;i<=5;i++)\n  System.out.println(i);',CPP:'for(int i=1;i<=5;i++)\n  cout << i;'}
+};
+
+function showComparison() {
+  const v = document.getElementById('lang-compare').value;
+  const d = comparisonData[v];
+  document.getElementById('compare-output').textContent =
+    ` Python:\n${d.Python}\n\n Java:\n${d.Java}\n\n C++:\n${d.CPP}`;
+}
+
+function runInterpreter() {
+  const input = document.getElementById('interp-input').value.trim();
+  const m = input.match(/^print\(["'](.+)["']\)$/);
+  document.getElementById('interp-output').textContent = m
+    ? `>>> ${input}\n${m[1]}`
+    : `>>> ${input}\n[Interpreter executes this line]`;
+}
+
+const algoData = {
+  login: `ALGORITHM: Log into an app\n1. Open the application\n2. Display login screen\n3. Accept username from user\n4. Accept password from user\n5. IF username AND password match database\n   → Grant access, show home screen\n6. ELSE → Show error "Invalid credentials"\n7. After 3 failed attempts → Lock account`,
+  atm: `ALGORITHM: ATM Cash Withdrawal\n1. Insert bank card\n2. Enter PIN\n3. IF PIN correct → proceed, ELSE → eject card\n4. Select "Withdraw Cash"\n5. Enter desired amount\n6. IF account balance >= amount\n   → Dispense cash, update balance\n7. ELSE → Show "Insufficient funds"\n8. Eject card and end session`,
+  game: `ALGORITHM: Start a Video Game\n1. Launch game application\n2. Load game assets (graphics, sounds)\n3. Show main menu\n4. Player selects: New Game / Load Game\n5. IF New Game → initialise player at level 1\n6. IF Load Game → restore saved state\n7. Begin game loop:\n   → Accept player input\n   → Update game world\n   → Render graphics\n   → Repeat until game over`,
+  search: `ALGORITHM: Google Search\n1. User types query in search box\n2. Pressing Enter sends query to Google servers\n3. Search engine tokenises the query\n4. Index is queried for matching pages\n5. Pages are ranked by relevance (PageRank)\n6. Top results returned to browser\n7. User sees results in under 0.5 seconds`
+};
+
+function showAlgorithm() {
+  const v = document.getElementById('algo-select').value;
+  document.getElementById('algo-output').textContent = v ? algoData[v] : '> Select a task above';
+}
+
+// Initialize
+updateHUD(null);
+showTopic(0);
+</script>
+
+<script>
+// Delay binary grid setup after DOM is ready
+setTimeout(() => {
+  if (document.getElementById('binary-grid')) setupBinaryGrid();
+}, 200);
+
+// Re-setup binary grid when topic changes
+const originalShowTopic = showTopic;
+showTopic = function(idx) {
+  originalShowTopic(idx);
+  setTimeout(() => {
+    if (document.getElementById('binary-grid')) setupBinaryGrid();
+  }, 100);
+}
+</script>
+
+</body>
